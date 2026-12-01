@@ -37,28 +37,24 @@ class Matrix{
                                    0, 0, 0, 1};
 
     
-    vector<Triangle> ScaleTriangles(vector<Triangle> triangles){
+    vector<Triangle> ScaleTriangles(vector<Triangle> triangles, float ScaleX, float ScaleY, float ScaleZ){
         for(Triangle triangle: triangles){
-            
-            //cout << triangle.one << endl;
-            //cout << triangle.one << triangle.two << triangle.three << endl;
-            
-            Triangle newSingleTriangle;
 
-            triangle.one *= factor;
-            newSingleTriangle.one = triangle.one;
-            //newSingleTriangle.one = triangle.one * factor;
-            
-            triangle.two *= factor;
-            newSingleTriangle.two = triangle.two;
 
-            triangle.three *= factor;
-            newSingleTriangle.three = triangle.three;
+            triangle.one.x *= ScaleX;
+            triangle.two.x *= ScaleX;
+            triangle.three.x *= ScaleX;
 
-            newTriangles.push_back(newSingleTriangle);
+            triangle.one.y *= ScaleY;
+            triangle.two.y *= ScaleY;
+            triangle.three.y *= ScaleY;
 
-            //cout << triangle.one << triangle.two << triangle.three << endl;
-            // cout << newVector << triangle.two << triangle.three << endl;
+            triangle.one.z *= ScaleZ;
+            triangle.two.z *= ScaleZ;
+            triangle.three.z *= ScaleZ;
+
+
+            newTriangles.push_back(triangle);
 
         }
         return newTriangles;
@@ -66,50 +62,32 @@ class Matrix{
     }
 
 
-    vector<Triangle> TranslateTriangles(vector<Triangle> triangles){
+    vector<Triangle> TranslateTriangles(vector<Triangle> triangles, float TranslateX, float TranslateY, float TranslateZ){
         for(Triangle triangle: triangles){
             
-            //cout << triangle.one << endl;
-            //cout << triangle.one << triangle.two << triangle.three << endl;
+
+
+            triangle.one.x += TranslateX;
+            triangle.two.x += TranslateX;
+            triangle.three.x += TranslateX;
+
+            triangle.one.y += TranslateY;
+            triangle.two.y += TranslateY;
+            triangle.three.y += TranslateY;
+
+            triangle.one.z -= TranslateZ;
+            triangle.two.z -= TranslateZ;
+            triangle.three.z -= TranslateZ;
             
-            Triangle newSingleTriangle;
 
-
-            cout << newSingleTriangle.one << newSingleTriangle.two << newSingleTriangle.three << endl;
-
-            triangle.one.x *= factor;
-            newSingleTriangle.one.x = triangle.one.x;
-
-            triangle.one.y *= factor;
-            newSingleTriangle.one.y = triangle.one.y;
-
-            //newSingleTriangle.one = triangle.one * factor;
 
             
-            triangle.two.x *= factor;
-            newSingleTriangle.two.x = triangle.two.x;
+            newTriangles.push_back(triangle);
 
-            triangle.two.y *= factor;
-            newSingleTriangle.two.y = triangle.two.y;
-
-
-            triangle.three.x *= factor;
-            newSingleTriangle.three.x = triangle.three.x;
-
-            triangle.three.y *= factor;
-            newSingleTriangle.three.y = triangle.three.y;
-
-
-            cout << newSingleTriangle.one << newSingleTriangle.two << newSingleTriangle.three << endl;
-            
-            newTriangles.push_back(newSingleTriangle);
-
-            //cout << triangle.one << triangle.two << triangle.three << endl;
-            // cout << newVector << triangle.two << triangle.three << endl;
 
         }
-        return newTriangles;
 
+        return newTriangles;
     }
 
     
