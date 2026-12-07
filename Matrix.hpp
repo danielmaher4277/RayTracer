@@ -90,6 +90,35 @@ class Matrix{
         return newTriangles;
     }
 
+
+    // vector<Triangle> RotateTriangles(vector<Triangle> triangles, float TranslateX, float TranslateY, float TranslateZ){
+    //     for(Triangle triangle: triangles){
+            
+
+
+    //         triangle.one.x += TranslateX;
+    //         triangle.two.x += TranslateX;
+    //         triangle.three.x += TranslateX;
+
+    //         triangle.one.y += TranslateY;
+    //         triangle.two.y += TranslateY;
+    //         triangle.three.y += TranslateY;
+
+    //         triangle.one.z -= TranslateZ;
+    //         triangle.two.z -= TranslateZ;
+    //         triangle.three.z -= TranslateZ;
+            
+
+
+            
+    //         newTriangles.push_back(triangle);
+
+
+    //     }
+
+    //     return newTriangles;
+    // }
+
     
 
   

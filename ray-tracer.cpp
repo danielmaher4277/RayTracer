@@ -20,12 +20,13 @@ using namespace std;
 
 Parser parseObj;
 
-vector<Triangle> triangles = parseObj.Parse("test12.obj");
+vector<Triangle> triangles = parseObj.Parse("test2.obj");
 
 //vector<Triangle> triangles = {Triangle{Vector3{0, 0, 0}, Vector3{0, 1, 0}, Vector3{1, 0, 0}}};
 Matrix matrixObj;
 
-vector<Triangle> specialTriangles = matrixObj.ScaleTriangles(triangles, 0.1, 0.1, 0.1);
+vector<Triangle> specialTriangles = matrixObj.ScaleTriangles(triangles, 0.05, 0.05, 0.05);
+//vector<Triangle> specialTriangles = matrixObj.TranslateTriangles(triangles, -5, -2, 6);
 
 
 
@@ -104,7 +105,7 @@ float trace_ray_distance(Vector3 origin, Vector3 direction){
 
 
 
-Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 4){
+Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 10){
   
 
   Vector3 color = Vector3{background_color.x, background_color.y, background_color.z};
@@ -161,12 +162,13 @@ Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 4){
 
           //Vector3 ambient = Vector3{base_color.x, base_color.y, base_color.z};
           Vector3 ambient = base_color * .1;
+          Vector3 newAmbient = {0.57, 0.57, 0.57};
 
           Vector3 normal = p.normalize();
 
           float strength = max(0.f, light_direction.dot(normal));
 
-          Vector3 diffuse = base_color * strength;
+          Vector3 diffuse = (base_color * strength);
 
           if(trace_ray_distance(collision_point + light_direction * 0.0001, light_direction) != INFINITY){
             diffuse = Vector3{0,0,0};
@@ -174,12 +176,22 @@ Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 4){
 
           Vector3 reflective = Vector3{0,0,0};
 
-          if(true){
-            Vector3 reflective_direction = direction - normal * 2 * normal.dot(direction);
-            reflective = trace_ray(collision_point, reflective_direction, bounces -1) * .5;
-            diffuse *= .5;
-            ambient *= .5;
-          }
+          // if(true){
+          //  Vector3 reflective_direction = direction - normal * 0 * normal.dot(direction);
+          //  reflective = trace_ray(collision_point, reflective_direction, bounces - 1) * .5;
+          //  diffuse *= .5;
+          //  ambient *= .5;
+          //  reflective *= .5;
+          // }
+
+          Vector3 newDiffuse = Vector3{0.8f, 0.0f, 0.004f};
+          // diffuse.x *= newDiffuse.x;
+          // diffuse.y *= newDiffuse.y;
+          // diffuse.z *= newDiffuse.z;
+
+          // ambient.x *= newAmbient.x;
+          // ambient.y *= newAmbient.y;
+          // ambient.z *= newAmbient.z;
 
           Vector3 _color = ambient + diffuse + reflective;
 

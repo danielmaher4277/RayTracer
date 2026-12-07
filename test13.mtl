@@ -1,0 +1,27 @@
+# Blender 5.2.1 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Material
+//Specular Exponent
+Ns 250.000000
+
+//Ambient Color
+Ka 0.576923 0.576923 0.576923
+
+//Diffuse color
+Kd 0.800007 0.000000 0.004464
+
+//Specular Color
+Ks 0.500000 0.500000 0.500000
+
+//Emissive Color
+Ke 0.000000 0.000000 0.000000
+
+//Index of Refraction
+Ni 1.500000
+
+//Opacity, called disolve here
+d 1.000000
+
+//Lighting Mode, we will likely obfiscate this one
+illum 3
