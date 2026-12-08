@@ -20,12 +20,12 @@ using namespace std;
 
 Parser parseObj;
 
-vector<Triangle> triangles = parseObj.Parse("test2.obj");
+vector<Triangle> triangles = parseObj.Parse("test7.obj");
 
 //vector<Triangle> triangles = {Triangle{Vector3{0, 0, 0}, Vector3{0, 1, 0}, Vector3{1, 0, 0}}};
 Matrix matrixObj;
 
-vector<Triangle> specialTriangles = matrixObj.ScaleTriangles(triangles, 0.05, 0.05, 0.05);
+vector<Triangle> specialTriangles = matrixObj.ScaleTriangles(triangles, 1, 1, 1);
 //vector<Triangle> specialTriangles = matrixObj.TranslateTriangles(triangles, -5, -2, 6);
 
 
@@ -41,6 +41,8 @@ unsigned char pixels[w * h * 3];
 
 /// Background Color
 Vector3 background_color = Vector3{255, 255, 255};
+
+bool thisObjectIsReflective = true;
 
 
 
@@ -105,7 +107,7 @@ float trace_ray_distance(Vector3 origin, Vector3 direction){
 
 
 
-Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 10){
+Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 5){
   
 
   Vector3 color = Vector3{background_color.x, background_color.y, background_color.z};
@@ -157,7 +159,7 @@ Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 10){
           //In triangle
           closestT = t;
 
-          Vector3 base_color = Vector3{255, 255, 255};
+          Vector3 base_color = Vector3{255, 200, 200};
           Vector3 light_direction = Vector3{1, 1, 1}.normalize();
 
           //Vector3 ambient = Vector3{base_color.x, base_color.y, base_color.z};
@@ -174,15 +176,18 @@ Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 10){
             diffuse = Vector3{0,0,0};
           }
 
-          Vector3 reflective = Vector3{0,0,0};
+          Vector3 reflective = Vector3{1,1,1};
 
-          // if(true){
-          //  Vector3 reflective_direction = direction - normal * 0 * normal.dot(direction);
-          //  reflective = trace_ray(collision_point, reflective_direction, bounces - 1) * .5;
-          //  diffuse *= .5;
-          //  ambient *= .5;
-          //  reflective *= .5;
-          // }
+          if(thisObjectIsReflective == true){
+           Vector3 reflective_direction = direction - normal * 2 * normal.dot(direction);
+           reflective = trace_ray(collision_point, reflective_direction * 2, bounces - 1) * .5;
+           diffuse *= .5;
+           ambient *= .5;
+          //  cout << reflective << endl;
+          //  cout << "break" << endl;
+           //reflective += Vector3{.5, .5, .5};
+           //reflective *= .5;
+          }
 
           Vector3 newDiffuse = Vector3{0.8f, 0.0f, 0.004f};
           // diffuse.x *= newDiffuse.x;
@@ -194,6 +199,23 @@ Vector3 trace_ray(Vector3 origin, Vector3 direction, int bounces = 10){
           // ambient.z *= newAmbient.z;
 
           Vector3 _color = ambient + diffuse + reflective;
+
+      
+
+          if(_color.x > 255){
+            _color = Vector3{255, _color.y, _color.z};
+           // cout << _color << endl;
+          }
+          if(_color.y > 255){
+            _color = Vector3{_color.x, 255, _color.z};
+            //cout << _color << endl;
+          }
+          if(_color.z > 255){
+            _color = Vector3{_color.x, _color.y, 255};
+            //cout << _color << endl;
+          }
+
+          //cout << _color << endl;
 
           color = _color;
           //cout << color << endl;
@@ -223,9 +245,9 @@ int main()
 
   // cout << "||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||" << endl;
 
-  for(Triangle tri : specialTriangles){
-    cout << tri.one << tri.two << tri.three << endl;
-  }
+  // for(Triangle tri : specialTriangles){
+  //   cout << tri.one << tri.two << tri.three << endl;
+  // }
 
 // for(float tri: scaledTriangles){
 //   cout<< tri << endl;
